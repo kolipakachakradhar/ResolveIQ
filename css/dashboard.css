@@ -137,7 +137,7 @@ main {
     margin-bottom: 8px;
 }
 
-.dashboard-page .stat-value {
+.dashboard-page .stat-count {
     font-size: 32px;
     font-weight: 700;
     color: var(--text);
@@ -226,7 +226,57 @@ main {
         font-size: 24px;
     }
 
-    .dashboard-page .stat-value {
+    .dashboard-page .stat-count {
         font-size: 28px;
     }
+}
+
+/* Additional utility classes */
+.text-info-custom {
+    color: var(--information) !important;
+}
+
+.text-success-custom {
+    color: var(--success) !important;
+}
+
+.text-danger-custom {
+    color: var(--danger) !important;
+}
+
+.text-warning-custom {
+    color: var(--warning) !important;
+}
+
+.text-progress {
+    color: var(--progress) !important;
+}
+
+.text-muted-custom {
+    color: var(--muted) !important;
+}
+
+/* Section heading */
+.section-heading {
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+/* Recent tickets table */
+.dashboard-page .table {
+    margin-bottom: 0;
+}
+
+.dashboard-page .table thead th {
+    font-size: 14px;
+    font-weight: 600;
+    background-color: var(--background);
+    border-bottom: 2px solid var(--border);
+}
+
+.dashboard-page .table td {
+    font-size: 14px;
+    vertical-align: middle;
+    padding: 12px;
 }

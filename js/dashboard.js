@@ -158,6 +158,86 @@ function renderDashboard() {
             element.textContent = value;
         }
     });
+
+    // Render recent tickets
+    renderRecentTickets();
+}
+
+/**
+ * Render recent tickets table on dashboard
+ */
+function renderRecentTickets() {
+    const tickets = getTickets();
+    const tbody = document.getElementById('recentTicketsBody');
+    const noTicketsMsg = document.getElementById('noTicketsMsg');
+    const tableWrap = document.getElementById('recentTicketsTableWrap');
+
+    if (!tbody) return;
+
+    // Clear existing rows
+    tbody.innerHTML = '';
+
+    if (tickets.length === 0) {
+        if (tableWrap) tableWrap.style.display = 'none';
+        if (noTicketsMsg) noTicketsMsg.classList.remove('d-none');
+        return;
+    }
+
+    if (tableWrap) tableWrap.style.display = 'block';
+    if (noTicketsMsg) noTicketsMsg.classList.add('d-none');
+
+    // Sort by creation date (newest first) and take top 5
+    const recentTickets = tickets
+        .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
+        .slice(0, 5);
+
+    recentTickets.forEach(ticket => {
+        const row = document.createElement('tr');
+        
+        const priorityClass = ticket.priority.toLowerCase();
+        const statusClass = ticket.status.toLowerCase().replace('_', '-');
+        
+        row.innerHTML = `
+            <td><span style="font-family: monospace; font-weight: 600; color: var(--primary);">${ticket.id}</span></td>
+            <td>${escapeHtml(ticket.employeeName)}</td>
+            <td>${escapeHtml(ticket.title)}</td>
+            <td><span class="badge badge-priority-${priorityClass}">${ticket.priority}</span></td>
+            <td><span class="badge badge-status-${statusClass}">${formatStatus(ticket.status)}</span></td>
+        `;
+        
+        // Make row clickable
+        row.style.cursor = 'pointer';
+        row.addEventListener('click', () => {
+            window.location.href = 'tickets.html';
+        });
+        
+        tbody.appendChild(row);
+    });
+}
+
+/**
+ * Format status text for display
+ */
+function formatStatus(status) {
+    switch (status) {
+        case 'OPEN':
+            return 'Open';
+        case 'IN_PROGRESS':
+            return 'In Progress';
+        case 'RESOLVED':
+            return 'Resolved';
+        default:
+            return status;
+    }
+}
+
+/**
+ * Escape HTML to prevent XSS
+ */
+function escapeHtml(text) {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
 }
 
 // ============================================
